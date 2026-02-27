@@ -1,5 +1,6 @@
  "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 
 const navItems = [
@@ -42,21 +43,28 @@ export function Header() {
     requestAnimationFrame(step);
   };
 
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleNavClick = (href: string) => {
+    smoothScroll(href);
+    setIsOpen(false);
+  };
+
   return (
     <header className="fixed inset-x-0 top-0 z-20 bg-black/40 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-6">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between pl-4 pr-4 py-6 md:px-2">
         <div className="text-2xl font-medium tracking-[0.25em] cursor-pointer hover:text-white transition-transform duration-200">
           SERENDALE AI
         </div>
 
-        <nav className="flex gap-10">
+        <nav className="hidden gap-10 md:flex">
           {navItems.map((item) => (
             <a
               key={item.label}
               href={item.href}
               onClick={(e) => {
                 e.preventDefault();
-                smoothScroll(item.href);
+                handleNavClick(item.href);
               }}
               className="cursor-pointer transition-colors hover:text-white"
             >
@@ -65,7 +73,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="hidden items-center gap-4 md:flex">
           <a href="#">
             <Image
               src="/mdi_discord.svg"
@@ -99,7 +107,49 @@ export function Header() {
             />
           </a>
         </div>
+
+        <button
+          type="button"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white md:hidden"
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          <div className="space-y-1">
+            <span
+              className={`block h-[2px] w-4 rounded-full bg-white transition-transform duration-200 ${
+                isOpen ? "translate-y-[6px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`block h-[2px] w-4 rounded-full bg-white transition-opacity duration-200 ${
+                isOpen ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <span
+              className={`block h-[2px] w-4  rounded-full bg-white transition-transform duration-200 ${
+                isOpen ? "-translate-y-[6px] -rotate-45" : ""
+              }`}
+            />
+          </div>
+        </button>
       </div>
+
+      {isOpen && (
+        <nav className="border-t border-white/10 bg-black/90 px-4 pb-4 pt-3 md:hidden">
+          <ul className="flex flex-col gap-3">
+            {navItems.map((item) => (
+              <li key={item.label}>
+                <button
+                  type="button"
+                  className="w-full text-left text-sm text-zinc-200 hover:text-white"
+                  onClick={() => handleNavClick(item.href)}
+                >
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

@@ -90,7 +90,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="flex w-full justify-center mb-150">
+        <section className="hidden w-full justify-center mb-150 md:flex">
             <Image
               className="top-[340px]!"
               src="/main.svg"
