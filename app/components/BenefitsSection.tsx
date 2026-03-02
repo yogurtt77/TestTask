@@ -62,7 +62,7 @@ export function BenefitsSection() {
   return (
     <motion.section
       id="benefits"
-      className="mx-auto mt-32 max-w-[1200px] px-4 text-center md:text-left"
+      className="mx-auto mt-8 max-w-[1200px] px-4 text-center md:text-left"
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"

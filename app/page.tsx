@@ -90,13 +90,15 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="hidden w-full justify-center mb-150 md:flex">
+        <section className="hidden w-full justify-center mt-[-90px] md:flex">
+          <div className="relative w-full h-[480px]">
             <Image
-              className="top-[340px]!"
-              src="/main.svg"
+              src="/main.webp"
               alt="Hero illustration"
               fill
+              className="object-contain"
             />
+          </div>
         </section>
         
         <BenefitsSection />
